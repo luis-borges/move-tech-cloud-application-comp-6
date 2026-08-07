@@ -10,7 +10,7 @@
 | Recurso | Nome | Observação |
 |---------|------|------------|
 | Aplicação | Deployment `cloud-application` | API implantada no namespace `default` com 2 réplicas. |
-| Exposição da Aplicação | Service `cloud-application` (LoadBalancer) | Expõe a API na porta 80 através de um IP público. |
+| Exposição da Aplicação | Service `cloud-application` Type: LoadBalancer | Expõe a API na porta 80 através de um IP público. |
 | Banco de Dados | PostgreSQL (DBaaS) | Banco de dados gerenciado, acessado externamente ao cluster através da variável `DATABASE_URL` armazenada no Secret `db-secret`. |
 | Monitoramento | Prometheus | Responsável pela coleta de métricas da aplicação e do cluster. |
 | Visualização | Grafana | Dashboard para visualização de métricas e observabilidade. |
@@ -28,7 +28,7 @@
 graph TD
     USER[Usuário]
     LB["Service<br/>cloud-application<br/>(LoadBalancer)"]
-    APP["cloud-application<br/>(FastAPI)"]
+    APP["cloud-application<br/>FastAPI"]
     DB[("PostgreSQL<br/>(DBaaS)")]
     PROM[Prometheus]
     GRAF[Grafana]
